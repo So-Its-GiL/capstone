@@ -1,0 +1,176 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(64px, 9vw, 104px) 0;
+  background:
+    radial-gradient(60% 50% at 90% 10%, rgba(212, 163, 89, 0.18), transparent 70%),
+    radial-gradient(50% 50% at 0% 100%, rgba(155, 22, 39, 0.07), transparent 70%),
+    var(--cream);
+  color: var(--ink);
+}
+
+.blueprint {
+  position: absolute;
+  right: -40px;
+  bottom: -20px;
+  width: min(560px, 70vw);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.head {
+  max-width: 640px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a77a3a;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.title :global(.accent) {
+  color: #c21f35;
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* railway track joining the steps */
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 58px;
+  left: 16%;
+  right: 16%;
+  height: 10px;
+  border-top: 2px solid rgba(17, 16, 15, 0.35);
+  border-bottom: 2px solid rgba(17, 16, 15, 0.35);
+  background: repeating-linear-gradient(90deg, rgba(122, 90, 46, 0.45) 0 4px, transparent 4px 18px);
+  z-index: 0;
+}
+
+.step {
+  position: relative;
+  z-index: 1;
+  padding: 28px 24px 26px;
+  border: 1px solid var(--sand);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 14px 34px -22px rgba(17, 16, 15, 0.45);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.step:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 22px 40px -24px rgba(17, 16, 15, 0.55);
+}
+
+.num {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--accent), #c0392b);
+  color: #fff;
+  box-shadow: 0 0 0 6px var(--cream), 0 0 0 7px var(--gold);
+}
+
+.badge svg {
+  width: 26px;
+  height: 26px;
+}
+
+.stepTitle {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.stepText {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 5vw, 64px);
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--sand);
+}
+
+.stat {
+  display: grid;
+  text-align: center;
+}
+
+.stat strong {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.stat span {
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 800px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .steps::before {
+    top: 40px;
+    bottom: 40px;
+    left: 50%;
+    right: auto;
+    width: 10px;
+    height: auto;
+    transform: translateX(-50%);
+    border: 0;
+    border-left: 2px solid rgba(17, 16, 15, 0.3);
+    border-right: 2px solid rgba(17, 16, 15, 0.3);
+    background: repeating-linear-gradient(180deg, rgba(122, 90, 46, 0.45) 0 4px, transparent 4px 18px);
+  }
+}

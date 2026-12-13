@@ -33,7 +33,7 @@
   color: var(--ink);
 }
 .dark {
-  background: #121217;
+  background: var(--dark-2);
   color: #fff;
 }
 .head {

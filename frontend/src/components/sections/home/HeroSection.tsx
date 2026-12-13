@@ -7,26 +7,31 @@ import { ArrowRightIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/cn";
 
 import { HeroActions } from "./HeroActions";
+import { HeroDashboard } from "./HeroDashboard";
 import styles from "./HeroSection.module.css";
 
-type Slide = { id: string; content: ReactNode };
+type Slide = { id: string; align?: "left" | "center"; content: ReactNode };
 
 const SLIDES: Slide[] = [
   {
     id: "intro",
+    align: "left",
     content: (
-      <>
-        <p className={styles.eyebrow}>Old Train Station Museum</p>
-        <h1 className={styles.title}>
-          San <span className="accent">Fernando</span>
-        </h1>
-        <p className={styles.lead}>
-          Find all kinds of 3D models from the old train station of San Fernando, Pampanga — built for 3D and
-          Augmented Reality. Download the VirtuAlare app, scan QR codes to share with your friends, and explore the
-          history!
-        </p>
-        <HeroActions />
-      </>
+      <div className={styles.intro}>
+        <div className={styles.introText}>
+          <p className={styles.eyebrow}>Old Train Station Museum</p>
+          <h1 className={styles.title}>
+            San <span className="accent">Fernando</span>
+          </h1>
+          <p className={styles.lead}>
+            Find all kinds of 3D models from the old train station of San Fernando, Pampanga — built for 3D and
+            Augmented Reality. Download the VirtuAlare app, scan QR codes to share with your friends, and explore the
+            history!
+          </p>
+          <HeroActions />
+        </div>
+        <HeroDashboard />
+      </div>
     ),
   },
   {
@@ -154,7 +159,7 @@ export function HeroSection() {
           {SLIDES.map((slide, i) => (
             <div
               key={slide.id}
-              className={cn(styles.slide, i === active && styles.current, i < active && styles.past)}
+              className={cn(styles.slide, slide.align === "left" && styles.left, i === active && styles.current, i < active && styles.past)}
               aria-hidden={i !== active}
               inert={i !== active}
             >

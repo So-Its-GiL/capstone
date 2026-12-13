@@ -27,8 +27,9 @@
   height: 44px;
   border-radius: 14px;
   color: #fff;
-  background: linear-gradient(135deg, var(--accent), #ff7a45);
-  box-shadow: 0 10px 20px -8px rgba(249, 0, 77, 0.6);
+  background: linear-gradient(135deg, var(--accent), #6e0f1c);
+  color: var(--gold);
+  box-shadow: 0 10px 20px -8px rgba(155, 22, 39, 0.6);
 }
 .ratingBox {
   padding: 10px 14px;
@@ -61,7 +62,7 @@
   padding: 13px 16px;
   border: 1.5px solid var(--line);
   border-radius: 14px;
-  background: var(--bg-soft);
+  background: #fff;
   outline: none;
   resize: vertical;
   transition:
@@ -91,8 +92,8 @@
   padding: 10px 14px;
   border-radius: 12px;
   font-size: 0.88rem;
-  color: #b4002f;
-  background: #fff0f4;
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 .submit {
   width: 100%;

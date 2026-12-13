@@ -9,20 +9,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  width: min(100%, 420px);
-  height: 48px;
+  width: min(100%, 360px);
+  height: 44px;
   padding-inline: 16px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--muted);
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(245, 239, 230, 0.55);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 .search:focus-within {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 4px rgba(20, 20, 24, 0.06);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(212, 163, 89, 0.12);
 }
 .search input {
   flex: 1;
@@ -31,11 +29,52 @@
   border: 0;
   outline: 0;
   background: transparent;
+  color: #fff;
+}
+.search input::placeholder {
+  color: rgba(245, 239, 230, 0.45);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding-left: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(245, 239, 230, 0.7);
+  transition: border-color 0.2s;
+}
+.select:hover,
+.select:focus-within {
+  border-color: var(--gold);
+}
+.select select {
+  appearance: none;
+  height: 100%;
+  padding: 0 30px 0 2px;
+  border: 0;
+  outline: 0;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23d4a359' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+  color: #f5efe6;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.select option {
   color: var(--ink);
 }
 .count {
-  color: var(--muted);
-  font-size: 0.88rem;
+  margin: 0 0 0 6px;
+  color: rgba(245, 239, 230, 0.55);
+  font-size: 0.8rem;
   white-space: nowrap;
 }
 /* 5 columns on desktop, stepping down on smaller screens */
@@ -48,7 +87,7 @@
 .empty {
   padding: 48px 0;
   text-align: center;
-  color: var(--muted);
+  color: rgba(245, 239, 230, 0.6);
 }
 .pager {
   display: flex;
@@ -63,25 +102,26 @@
   min-width: 44px;
   height: 44px;
   padding-inline: 12px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 12px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f5efe6;
   font-weight: 600;
   transition:
     background-color 0.2s,
     color 0.2s;
 }
 .pager button:hover:not(:disabled) {
-  border-color: var(--ink);
+  border-color: var(--gold);
 }
 .pager button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
 .pager .pageActive {
-  color: #fff;
-  background: var(--ink);
-  border-color: var(--ink);
+  color: var(--dark);
+  background: var(--gold);
+  border-color: var(--gold);
 }
 .info {
   display: grid;
@@ -142,7 +182,19 @@
   .search {
     width: 100%;
   }
+  .controls {
+    flex-wrap: wrap;
+  }
+  .select {
+    flex: 1 1 140px;
+  }
+  .select select {
+    flex: 1;
+    min-width: 0;
+  }
   .count {
+    flex-basis: 100%;
+    margin: 4px 0 0;
     text-align: center;
   }
   .grid {

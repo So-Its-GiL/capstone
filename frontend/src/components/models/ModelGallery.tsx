@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { ArIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon } from "@/components/ui/Icons";
 import { Modal } from "@/components/ui/Modal";
-import { MODELS_PER_PAGE, type MuseumModel } from "@/data/models";
+import { CATEGORIES, MODELS_PER_PAGE, type ModelCategory, type MuseumModel } from "@/data/models";
 import { cn } from "@/lib/cn";
 
 import styles from "./ModelGallery.module.css";
@@ -13,12 +13,58 @@ import { ModelCard } from "./ModelCard";
 import { ModelViewer } from "./ModelViewer";
 import { QrCode } from "./QrCode";
 
-export function ModelGallery({ models }: { models: MuseumModel[] }) {
+type SortKey = "default" | "az" | "za";
+
+const SORTS: { value: SortKey; label: string }[] = [
+  { value: "default", label: "Sort by: Default" },
+  { value: "az", label: "Sort by: Name A–Z" },
+  { value: "za", label: "Sort by: Name Z–A" },
+];
+
+const collator = new Intl.Collator("en", { numeric: true });
+
+function FilterIcon() {
+  return (
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden
+    >
+      <path d="M3 5h18l-7 8.5V19l-4 2v-7.5z" />
+    </svg>
+  );
+}
+function SortIcon() {
+  return (
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden
+    >
+      <path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4" />
+    </svg>
+  );
+}
+
+type Props = { models: MuseumModel[]; category: ModelCategory; label: string };
+
+export function ModelGallery({ models, category, label }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
 
   const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<SortKey>("default");
   const [page, setPage] = useState(1);
   const [qrModel, setQrModel] = useState<MuseumModel | null>(null);
   const [arSupported, setArSupported] = useState<boolean | null>(null);
@@ -29,14 +75,16 @@ export function ModelGallery({ models }: { models: MuseumModel[] }) {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? models.filter((m) => m.name.toLowerCase().includes(q)) : models;
-  }, [models, query]);
+    const list = q ? models.filter((m) => m.name.toLowerCase().includes(q)) : [...models];
+    if (sort !== "default") list.sort((a, b) => collator.compare(a.name, b.name) * (sort === "az" ? 1 : -1));
+    return list;
+  }, [models, query, sort]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / MODELS_PER_PAGE));
   const current = Math.min(page, pages);
   const visible = filtered.slice((current - 1) * MODELS_PER_PAGE, current * MODELS_PER_PAGE);
 
-  useEffect(() => setPage(1), [query]);
+  useEffect(() => setPage(1), [query, sort]);
 
   const openInfo = useCallback(
     (m: MuseumModel) => {
@@ -70,9 +118,33 @@ export function ModelGallery({ models }: { models: MuseumModel[] }) {
             autoComplete="off"
           />
         </label>
-        <p className={styles.count} aria-live="polite">
-          {filtered.length} {filtered.length === 1 ? "model" : "models"} · Page {current} of {pages}
-        </p>
+        <div className={styles.controls}>
+          <label className={styles.select}>
+            <FilterIcon />
+            <span className="sr-only">Filter by category</span>
+            <select value={category} onChange={(e) => router.push(`/models/${e.target.value}`, { scroll: false })}>
+              {CATEGORIES.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  Filters: {c.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className={styles.select}>
+            <SortIcon />
+            <span className="sr-only">Sort models</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+              {SORTS.map((s) => (
+                <option key={s.value} value={s.value}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className={styles.count} aria-live="polite">
+            {filtered.length} {label} Found · Page {current} of {pages}
+          </p>
+        </div>
       </div>
 
       {visible.length ? (
@@ -125,11 +197,13 @@ export function ModelGallery({ models }: { models: MuseumModel[] }) {
                 <ArIcon width={20} height={20} />
                 {arSupported === false ? (
                   <span>
-                    Hindi supported ang AR sa device na ito. I-scan ang QR code gamit ang Android (ARCore) o iPhone
-                    para makita ito sa AR.
+                    Hindi supported ang AR sa device na ito. I-scan ang QR code gamit ang Android (ARCore) o iPhone para
+                    makita ito sa AR.
                   </span>
                 ) : (
-                  <span>I-tap ang “View in AR” para ilagay ang model sa harap mo. I-drag para i-rotate, pinch para mag-zoom.</span>
+                  <span>
+                    I-tap ang “View in AR” para ilagay ang model sa harap mo. I-drag para i-rotate, pinch para mag-zoom.
+                  </span>
                 )}
               </div>
               <button type="button" className={styles.qrLink} onClick={() => setQrModel(infoModel)}>

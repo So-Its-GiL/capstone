@@ -1,16 +1,21 @@
 /* ============ Design tokens ============ */
 :root {
-  --accent: #f9004d;
-  --accent-600: #d80043;
-  --accent-soft: rgba(249, 0, 77, 0.12);
-  --ink: #141418;
-  --ink-2: #3a3a42;
-  --muted: #6b6b76;
-  --line: #e7e7ec;
+  /* Heritage Railway & Antique Brass */
+  --accent: #9b1627; /* railway red */
+  --accent-600: #7d1120;
+  --accent-soft: rgba(155, 22, 39, 0.1);
+  --gold: #d4a359; /* antique brass */
+  --gold-soft: rgba(212, 163, 89, 0.16);
+  --sand: #e8d8c3;
+  --cream: #f5efe6;
+  --ink: #11100f;
+  --ink-2: #3b3833;
+  --muted: #7a7166;
+  --line: #e8d8c3;
   --bg: #ffffff;
-  --bg-soft: #f6f6f8;
-  --dark: #0c0c0f;
-  --dark-2: #16161b;
+  --bg-soft: #f5efe6;
+  --dark: #11100f;
+  --dark-2: #242220;
   --white: #fff;
 
   --radius-sm: 10px;
@@ -23,7 +28,7 @@
   --container: 1240px;
   --gutter: clamp(16px, 4vw, 32px);
   --section-y: clamp(56px, 8vw, 96px);
-  --header-h: 68px;
+  --header-h: 84px;
 
   --font-sans: var(--font-poppins), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -46,7 +51,7 @@ html {
 body {
   font-family: var(--font-sans);
   color: var(--ink);
-  background: var(--bg);
+  background: var(--cream);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -99,7 +104,11 @@ h4 {
   padding-inline: var(--gutter);
 }
 .accent {
-  color: var(--accent);
+  color: var(--accent-text, var(--accent));
+}
+/* On dark backgrounds the accent text turns antique brass */
+.on-dark {
+  --accent-text: var(--gold);
 }
 .sr-only {
   position: absolute;

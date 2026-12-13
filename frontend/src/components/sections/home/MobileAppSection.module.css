@@ -1,4 +1,5 @@
 .section {
+  --accent-text: var(--gold);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -48,7 +49,7 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--gold);
 }
 .title {
   font-size: clamp(2.2rem, 4.6vw, 3.6rem);

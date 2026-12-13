@@ -30,15 +30,11 @@ export default async function ModelCategoryPage({ params }: Props) {
   return (
     <>
       <PageHero
-        eyebrow="3D & Augmented Reality"
-        title={
-          <>
-            {category.title[0]}
-            <span className="accent">{category.title[1]}</span>
-          </>
-        }
+        eyebrow="3D & Augmented Reality Experience"
+        title={category.label}
         subtitle="Drag to rotate, pinch or scroll to zoom. On a phone, tap “View in AR” to place the model in your room."
         compact
+        divider="line"
       />
       <section className={styles.section}>
         <div className="container">
@@ -46,7 +42,7 @@ export default async function ModelCategoryPage({ params }: Props) {
             <CategoryTabs active={category.slug} />
           </div>
           <Suspense fallback={null}>
-            <ModelGallery models={models} />
+            <ModelGallery models={models} category={category.slug} label={category.label} />
           </Suspense>
         </div>
       </section>

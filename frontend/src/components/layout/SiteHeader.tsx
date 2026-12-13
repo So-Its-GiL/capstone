@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { BrandMark } from "@/components/ui/BrandMark";
 import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
 import { NAV_ITEMS } from "@/data/site";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
@@ -40,7 +40,7 @@ export function SiteHeader() {
       >
         <div className={cn("container", styles.inner)}>
           <Link href="/" className={styles.brand} aria-label="Old Train Museum home">
-            <Image src="/images/logo.webp" alt="" width={36} height={36} priority />
+            <BrandMark className={styles.mark} />
             <span>
               <span className={styles.brandAccent}>Old Train</span> Museum
             </span>

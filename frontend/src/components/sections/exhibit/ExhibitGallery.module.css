@@ -1,6 +1,6 @@
 .section {
   padding-block: clamp(16px, 3vw, 32px) var(--section-y);
-  background: #050506;
+  background: var(--dark);
 }
 .masonry {
   columns: 4 240px;

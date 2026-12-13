@@ -59,7 +59,10 @@ export const FOOTER_COLUMNS: { title: string; items: { label: string; value?: st
   },
 ];
 
+export const ADDRESS = "San Fernando, Pampanga, Philippines";
+
 export const SOCIAL_LINKS = [
   { label: "Facebook", href: "https://www.facebook.com/CSFP.CIO", icon: "facebook" },
   { label: "X / Twitter", href: "https://twitter.com/InfoCSFP", icon: "twitter" },
+  { label: "City of San Fernando website", href: "https://cityofsanfernando.gov.ph/", icon: "web" },
 ] as const;

@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import styles from "./CommentItem.module.css";
 import { StarRating } from "./StarRating";
 
-const COLORS = ["#f9004d", "#7c3aed", "#0891b2", "#16a34a", "#ea580c", "#db2777", "#2563eb"];
+const COLORS = ["#9b1627", "#242220", "#8a6a3a", "#5c3b2e", "#b0812f", "#6e0f1c", "#3b3833"];
 
 function timeAgo(iso: string) {
   const diff = (Date.now() - new Date(iso).getTime()) / 1000;

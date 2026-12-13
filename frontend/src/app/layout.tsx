@@ -19,7 +19,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} · ${SITE.city}`, template: `%s · ${SITE.name}` },
   description: SITE.description,
-  icons: { icon: "/icon.png", apple: "/apple-touch-icon.png" },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
     title: SITE.name,
     description: SITE.description,
@@ -29,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0c0f",
+  themeColor: "#11100f",
   width: "device-width",
   initialScale: 1,
 };

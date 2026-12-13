@@ -19,7 +19,7 @@
   margin-bottom: 14px;
   font-size: clamp(2rem, 4.4vw, 3.2rem);
   font-weight: 800;
-  color: var(--accent);
+  color: var(--gold);
 }
 .inner p {
   margin-bottom: 22px;

@@ -1,5 +1,9 @@
 .section {
-  padding-block: 8px var(--section-y);
+  padding-block: 32px var(--section-y);
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(212, 163, 89, 0.05), transparent 70%),
+    var(--dark);
+  color: #f5efe6;
 }
 .tabs {
   margin-bottom: 28px;

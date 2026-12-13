@@ -16,6 +16,8 @@ export default function FeedbackPage() {
           </>
         }
         subtitle="Rate your experience, leave a comment and see what other visitors are saying."
+        image="/images/frontbg.webp"
+        accent="red"
         compact
       />
       <FeedbackSection />

@@ -1,7 +1,8 @@
 .section {
   padding: calc(var(--header-h) + clamp(32px, 5vw, 56px)) 0 clamp(32px, 5vw, 56px);
   color: #fff;
-  background: #050506;
+  background: var(--dark);
+  --accent-text: var(--gold);
 }
 .head {
   display: grid;
@@ -14,7 +15,7 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--gold);
 }
 .title {
   font-size: clamp(2.2rem, 5.5vw, 4rem);

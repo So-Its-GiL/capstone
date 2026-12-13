@@ -1,39 +1,39 @@
 .tabs {
   display: flex;
   justify-content: center;
-  gap: 6px;
-  padding: 6px;
+  gap: 4px;
+  padding: 5px;
   width: fit-content;
   max-width: 100%;
   margin-inline: auto;
   overflow-x: auto;
   scrollbar-width: none;
   border-radius: 999px;
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 163, 89, 0.22);
 }
 .tabs::-webkit-scrollbar {
   display: none;
 }
 .tab {
   flex: none;
-  padding: 9px 18px;
+  padding: 8px 18px;
   border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink-2);
-  transition:
-    background-color 0.2s,
-    color 0.2s;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: rgba(245, 239, 230, 0.7);
+  transition: background-color 0.2s, color 0.2s;
 }
 .tab:hover {
-  color: var(--ink);
-  background: #fff;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
 }
 .active,
 .active:hover {
-  color: #fff;
-  background: var(--ink);
+  color: var(--dark);
+  font-weight: 600;
+  background: linear-gradient(135deg, #e6bb72, var(--gold) 55%, #b9853c);
+  box-shadow: 0 4px 14px -6px rgba(212, 163, 89, 0.7);
 }
 @media (max-width: 600px) {
   .tabs {

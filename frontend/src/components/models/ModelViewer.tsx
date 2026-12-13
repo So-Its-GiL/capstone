@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
 import { ArIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/cn";
@@ -18,11 +18,16 @@ type Props = {
   cameraControls?: boolean;
   loading?: "lazy" | "eager";
   /** "pill" = big centred button (modal), "compact" = small corner chip (cards) */
-  arButton?: "pill" | "compact";
+  arButton?: "pill" | "compact" | "none";
   onArSupport?: (supported: boolean) => void;
+  /** Gives the parent access to the element, e.g. to call activateAR() from its own button. */
+  viewerRef?: RefObject<ModelViewerElement | null>;
 };
 
-type ModelViewerElement = HTMLElement & { canActivateAR?: boolean; activateAR?: () => Promise<void> };
+export type ModelViewerElement = HTMLElement & {
+  canActivateAR?: boolean;
+  activateAR?: () => Promise<void>;
+};
 
 let modelViewerImport: Promise<unknown> | null = null;
 function loadModelViewer() {
@@ -42,8 +47,10 @@ export function ModelViewer({
   loading = "lazy",
   arButton = "pill",
   onArSupport,
+  viewerRef,
 }: Props) {
-  const ref = useRef<ModelViewerElement>(null);
+  const ownRef = useRef<ModelViewerElement>(null);
+  const ref = viewerRef ?? ownRef;
   const [progress, setProgress] = useState(0);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
@@ -80,15 +87,29 @@ export function ModelViewer({
         poster={poster}
         loading={loading}
         reveal="auto"
-        {...(ar ? { ar: "", "ar-modes": "webxr scene-viewer quick-look", "ar-scale": "auto", "ar-placement": "floor" } : {})}
+        {...(ar
+          ? {
+              ar: "",
+              "ar-modes": "webxr scene-viewer quick-look",
+              "ar-scale": "auto",
+              "ar-placement": "floor",
+            }
+          : {})}
         {...(cameraControls ? { "camera-controls": "", "touch-action": "pan-y" } : {})}
-        {...(autoRotate ? { "auto-rotate": "", "auto-rotate-delay": 0, "rotation-per-second": "24deg" } : {})}
+        {...(autoRotate
+          ? {
+              "auto-rotate": "",
+              "auto-rotate-delay": 0,
+              "rotation-per-second": "24deg",
+            }
+          : {})}
         interaction-prompt="none"
         shadow-intensity="1"
         shadow-softness="0.8"
         exposure="1.05"
       >
-        {ar && (
+        {ar && arButton === "none" && <span slot="ar-button" hidden />}
+        {ar && arButton !== "none" && (
           <button
             slot="ar-button"
             type="button"

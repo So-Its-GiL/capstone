@@ -11,7 +11,12 @@ export function QrCode({ value, fileName }: { value: string; fileName: string })
   const [dataUrl, setDataUrl] = useState<string>("");
 
   useEffect(() => {
-    QRCode.toDataURL(value, { width: 480, margin: 1, errorCorrectionLevel: "M", color: { dark: "#141418", light: "#ffffff" } })
+    QRCode.toDataURL(value, {
+      width: 480,
+      margin: 1,
+      errorCorrectionLevel: "M",
+      color: { dark: "#141418", light: "#ffffff" },
+    })
       .then(setDataUrl)
       .catch(() => setDataUrl(""));
   }, [value]);
@@ -20,7 +25,11 @@ export function QrCode({ value, fileName }: { value: string; fileName: string })
     <div className={styles.wrap}>
       <div className={styles.code}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {dataUrl ? <img src={dataUrl} alt={`QR code linking to ${value}`} width={240} height={240} /> : <span className={styles.skeleton} />}
+        {dataUrl ? (
+          <img src={dataUrl} alt={`QR code linking to ${value}`} width={240} height={240} />
+        ) : (
+          <span className={styles.skeleton} />
+        )}
       </div>
       <p className={styles.hint}>Scan gamit ang phone camera para buksan ang model at i-view sa AR.</p>
       <code className={styles.url}>{value}</code>

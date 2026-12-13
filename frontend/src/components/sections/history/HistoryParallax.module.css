@@ -4,7 +4,9 @@
   height: 100svh;
   min-height: 520px;
   overflow: hidden;
-  background: #8c2f1f;
+  /* Rising-sun flag backdrop from the original page */
+  background: #8c2f1f url("/images/bg2.webp") center / cover no-repeat;
+  background-color: #8c2f1f;
 }
 .hero::after {
   content: "";
@@ -12,8 +14,10 @@
   inset: 0;
   z-index: 5;
   pointer-events: none;
-  /* only a soft top fade so the header text stays readable */
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 22%);
+  /* dark overlay over the whole artwork */
+  background:
+    linear-gradient(180deg, rgba(17, 16, 15, 0.7) 0%, rgba(17, 16, 15, 0.2) 30%, rgba(17, 16, 15, 0.35) 70%, rgba(17, 16, 15, 0.85) 100%),
+    rgba(17, 16, 15, 0.25);
 }
 .layer {
   position: absolute;
@@ -29,13 +33,14 @@
   .hero {
     height: calc(var(--header-h) + max(100vw / 2.04, 240px));
     min-height: 0;
-    background: #0c0c0f;
+    background-color: var(--dark);
   }
   .layer {
     top: var(--header-h);
     height: calc(100% - var(--header-h));
   }
-  .hero::after {
-    display: none;
+  .hero {
+    background-position: center var(--header-h);
+    background-size: 100% calc(100% - var(--header-h));
   }
 }

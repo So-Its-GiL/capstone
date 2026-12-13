@@ -27,7 +27,7 @@
   font-weight: 600;
   white-space: nowrap;
   background: var(--accent);
-  box-shadow: 0 10px 24px -8px rgba(249, 0, 77, 0.7);
+  box-shadow: 0 10px 24px -8px rgba(155, 22, 39, 0.7);
   transform: translateX(-50%);
 }
 .arChip {

@@ -42,9 +42,9 @@
 /* Primary: keeps the original animated gradient + glow from the old site */
 .primary {
   color: #fff;
-  background: linear-gradient(90deg, var(--accent), #ff4d6d, #ff8a3d, var(--accent));
+  background: linear-gradient(90deg, var(--accent), #b81d31, #c0392b, var(--accent));
   background-size: 300% 100%;
-  box-shadow: 0 10px 28px -10px rgba(249, 0, 77, 0.75);
+  box-shadow: 0 10px 28px -10px rgba(155, 22, 39, 0.8), inset 0 0 0 1px rgba(212, 163, 89, 0.35);
 }
 .primary::before {
   content: "";

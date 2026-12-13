@@ -5,6 +5,7 @@
     linear-gradient(180deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.6)),
     url("/images/sched.webp") center / cover no-repeat,
     var(--dark);
+  --accent-text: var(--gold);
 }
 .grid {
   display: grid;

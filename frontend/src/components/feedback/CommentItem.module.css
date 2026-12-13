@@ -67,7 +67,7 @@
 }
 .liked {
   color: var(--accent);
-  border-color: rgba(249, 0, 77, 0.35);
+  border-color: rgba(155, 22, 39, 0.35);
   background: var(--accent-soft);
 }
 @keyframes slideIn {

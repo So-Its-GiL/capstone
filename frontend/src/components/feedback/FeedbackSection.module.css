@@ -1,6 +1,6 @@
 .section {
   padding-block: clamp(8px, 2vw, 16px) var(--section-y);
-  background: linear-gradient(180deg, #fff 0%, #f6f6f9 100%);
+  background: var(--cream);
 }
 .grid {
   display: grid;
@@ -32,7 +32,8 @@
   gap: 4px;
   padding: 4px;
   border-radius: 999px;
-  background: #ececf1;
+  background: #fff;
+  border: 1px solid var(--sand);
 }
 .sort button {
   height: 32px;
@@ -48,10 +49,11 @@
 .sort button:hover {
   color: var(--ink);
 }
-.sort .sortActive {
-  color: var(--ink);
-  background: #fff;
-  box-shadow: var(--shadow-sm);
+.sort .sortActive,
+.sort .sortActive:hover {
+  color: #fff;
+  background: linear-gradient(135deg, #b98a46, #946a2f);
+  box-shadow: 0 4px 10px -4px rgba(148, 106, 47, 0.6);
 }
 .list {
   display: grid;
@@ -80,8 +82,8 @@
   padding: 14px 16px;
   border-radius: var(--radius);
   font-size: 0.9rem;
-  color: #b4002f;
-  background: #fff0f4;
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 .skeletons {
   display: grid;

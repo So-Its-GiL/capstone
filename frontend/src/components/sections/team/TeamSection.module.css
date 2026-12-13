@@ -2,7 +2,8 @@
   padding: calc(var(--header-h) + clamp(32px, 5vw, 56px)) 0 clamp(56px, 7vw, 88px);
   color: #fff;
   text-align: center;
-  background: radial-gradient(120% 120% at 50% 0%, #2a1b4a 0%, #120b22 60%, #0b0716 100%);
+  background: radial-gradient(120% 120% at 50% 0%, #3a2a1c 0%, #242220 55%, #11100f 100%);
+  --accent-text: var(--gold);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), 50% 100%, 0 calc(100% - 48px));
 }
 .eyebrow {
