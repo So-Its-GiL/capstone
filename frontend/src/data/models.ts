@@ -19,8 +19,8 @@ export type MuseumModel = {
 };
 
 export const CATEGORIES: { slug: ModelCategory; label: string; title: [string, string] }[] = [
-  { slug: "artifacts", label: "Artifacts", title: ["Arti", "facts"] },
   { slug: "diorama", label: "Diorama", title: ["Dio", "rama"] },
+  { slug: "artifacts", label: "Artifacts", title: ["Arti", "facts"] },
   { slug: "paintings", label: "Paintings", title: ["Paint", "ings"] },
   { slug: "picture", label: "Picture", title: ["Pic", "ture"] },
   { slug: "reference", label: "Reference", title: ["Refe", "rence"] },

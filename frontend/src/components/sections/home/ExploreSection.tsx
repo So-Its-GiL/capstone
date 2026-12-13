@@ -19,14 +19,14 @@ type Item = {
 
 const ITEMS: Item[] = [
   {
-    href: "/models/artifacts",
+    href: "/models/diorama",
     icon: CubeIcon,
     art: LocomotiveArt,
     title: "3D Models",
     text: "Rotate, zoom and inspect artifacts, dioramas and paintings right in your browser.",
   },
   {
-    href: "/models/artifacts",
+    href: "/models/diorama",
     icon: ArIcon,
     art: ArPhoneArt,
     title: "Augmented Reality",

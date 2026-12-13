@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 
+import { pageMeta } from "@/lib/seo";
+
 import { QuizGame } from "@/components/sections/quiz/QuizGame";
 import { PageHero } from "@/components/ui/PageHero";
 
-export const metadata: Metadata = { title: "Take the quiz" };
+export const metadata: Metadata = pageMeta(
+  "Take the quiz",
+  "Answer 9 multiple-choice questions about the history of the San Fernando Train Station museum.",
+  "/quiz/play/",
+);
 
 export default function QuizPlayPage() {
   return (

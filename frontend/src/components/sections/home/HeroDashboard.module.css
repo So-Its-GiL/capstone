@@ -158,3 +158,18 @@
     font-size: 1.25rem;
   }
 }
+@media (max-height: 560px) and (min-width: 600px) {
+  .status {
+    display: none;
+  }
+  .panel {
+    gap: 8px;
+    padding: 12px;
+  }
+  .stat {
+    padding: 8px;
+  }
+  .stat strong {
+    font-size: 1.1rem;
+  }
+}

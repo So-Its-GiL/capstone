@@ -4,7 +4,7 @@ export const SITE = {
   city: "San Fernando, Pampanga",
   description:
     "Explore the San Fernando Train Station museum in 3D and Augmented Reality — artifacts, dioramas, paintings, history and more.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://capstone.tolenuva.com",
   appDownloadUrl: "https://drive.google.com/file/d/1fuhLtNVjlXRBiBclgXeMTSdR11c115Uv/view?usp=sharing",
   videoEmbedUrl: "https://www.youtube-nocookie.com/embed/93t-Is16zMU",
   mapEmbedUrl:
@@ -16,7 +16,7 @@ export type NavItem = { href: string; label: string };
 export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/history", label: "History" },
-  { href: "/models/artifacts", label: "3D Models" },
+  { href: "/models/diorama", label: "3D Models" },
   { href: "/exhibit", label: "Exhibit" },
   { href: "/quiz", label: "Quiz" },
   { href: "/feedback", label: "Feedback" },

@@ -3,8 +3,10 @@ import { Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SITE } from "@/data/site";
+import { OG_IMAGE } from "@/lib/seo";
 
 import "./globals.css";
 
@@ -19,6 +21,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} · ${SITE.city}`, template: `%s · ${SITE.name}` },
   description: SITE.description,
+  applicationName: SITE.name,
+  keywords: [
+    "San Fernando Train Station",
+    "Old Train Museum",
+    "Pampanga museum",
+    "Bataan Death March",
+    "3D models",
+    "augmented reality",
+    "VirtuAlare",
+  ],
+  robots: { index: true, follow: true },
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -27,11 +41,14 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_PH",
     title: SITE.name,
     description: SITE.description,
-    images: ["/images/oldtrain-mobile-bg.webp"],
-    type: "website",
+    images: [OG_IMAGE],
   },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
 export const viewport: Viewport = {
@@ -42,8 +59,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en" className={poppins.variable} data-scroll-behavior="smooth">
       <body>
+        <ScrollToTop />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

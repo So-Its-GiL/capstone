@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { preload } from "react-dom";
 
 import { Button } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/Icons";
@@ -63,7 +64,7 @@ const SLIDES: Slide[] = [
             Rotate and zoom museum artifacts, dioramas and paintings in 3D — then tap “View in AR” on your phone to
             place them right in front of you.
           </p>
-          <Button href="/models/artifacts" size="lg">
+          <Button href="/models/diorama" size="lg">
             Explore 3D models <ArrowRightIcon />
           </Button>
         </div>
@@ -100,6 +101,8 @@ const SLIDES: Slide[] = [
  * and the text changes one "slide" at a time like a presentation.
  */
 export function HeroSection() {
+  // The poster is the first thing painted behind the hero text: fetch it early.
+  preload("/images/hero-poster.webp", { as: "image", fetchPriority: "high" });
   const trackRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
 

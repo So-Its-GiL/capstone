@@ -204,10 +204,11 @@
   right: clamp(14px, 3vw, 36px);
   top: 50%;
   display: grid;
-  gap: 12px;
+  gap: 16px;
   transform: translateY(-50%);
 }
 .dot {
+  position: relative;
   width: 10px;
   height: 10px;
   padding: 0;
@@ -217,6 +218,12 @@
   transition:
     height 0.3s var(--ease),
     background-color 0.3s;
+}
+/* bigger invisible tap area (24px+) around each dot */
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px -10px;
 }
 .dotActive {
   height: 28px;
@@ -364,5 +371,58 @@
   .slide .actions,
   .slide .facts {
     justify-content: flex-start;
+  }
+}
+
+/* Short, wide screens (phones in landscape, small tablets): keep every slide inside the viewport */
+@media (max-height: 560px) and (min-width: 600px) {
+  .stage {
+    min-height: 0;
+  }
+  .slides {
+    padding-top: calc(var(--header-h) - 12px);
+  }
+  .slide {
+    gap: 10px;
+  }
+  .title {
+    font-size: clamp(1.9rem, 6.5vh + 1rem, 2.8rem);
+  }
+  .lead {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .intro {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 24px;
+  }
+  .intro > aside {
+    justify-self: end;
+  }
+  .intro > aside > div:last-child {
+    display: none;
+  }
+  .actions {
+    flex-direction: row;
+    width: auto;
+  }
+  .eyebrow {
+    display: none;
+  }
+  .slide a,
+  .slide button {
+    height: 44px;
+    min-height: 0;
+    padding-inline: 20px;
+    font-size: 0.9rem;
+  }
+  .scrollHint {
+    display: none;
+  }
+}
+/* Very short portrait phones: the dashboard would not fit, so the slide shows text only */
+@media (max-height: 700px) and (max-width: 599px) {
+  .intro > aside {
+    display: none;
   }
 }

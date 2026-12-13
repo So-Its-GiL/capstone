@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 
 import { ArIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon } from "@/components/ui/Icons";
 import { Modal } from "@/components/ui/Modal";
@@ -58,10 +58,16 @@ function SortIcon() {
 
 type Props = { models: MuseumModel[]; category: ModelCategory; label: string };
 
+/** Reads ?model=<id>. Kept in its own Suspense boundary so the grid itself is pre-rendered. */
+function ModelParam({ onChange }: { onChange: (id: string | null) => void }) {
+  const id = useSearchParams().get("model");
+  useEffect(() => onChange(id), [id, onChange]);
+  return null;
+}
+
 export function ModelGallery({ models, category, label }: Props) {
   const router = useRouter();
   const pathname = usePathname();
-  const params = useSearchParams();
 
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("default");
@@ -70,7 +76,7 @@ export function ModelGallery({ models, category, label }: Props) {
   const [arSupported, setArSupported] = useState<boolean | null>(null);
 
   // ?model=<id> opens the info viewer directly (used by QR codes)
-  const openId = params.get("model");
+  const [openId, setOpenId] = useState<string | null>(null);
   const infoModel = useMemo(() => models.find((m) => m.id === openId) ?? null, [models, openId]);
 
   const filtered = useMemo(() => {
@@ -106,6 +112,9 @@ export function ModelGallery({ models, category, label }: Props) {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <ModelParam onChange={setOpenId} />
+      </Suspense>
       <div className={styles.toolbar}>
         <label className={styles.search}>
           <SearchIcon />
@@ -147,6 +156,7 @@ export function ModelGallery({ models, category, label }: Props) {
         </div>
       </div>
 
+      <h2 className="sr-only">{label} 3D models</h2>
       {visible.length ? (
         <div id="model-grid" className={styles.grid}>
           {visible.map((m) => (

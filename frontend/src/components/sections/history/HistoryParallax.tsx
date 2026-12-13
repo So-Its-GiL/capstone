@@ -43,7 +43,7 @@ export function HistoryParallax() {
     <section ref={root} className={styles.hero} aria-label="History of San Fernando">
       {LAYERS.map((l) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={l.src} src={l.src} alt="" className={styles.layer} data-speed={l.speed} data-axis={l.axis} />
+        <img key={l.src} src={l.src} alt="" className={styles.layer} fetchPriority="high" decoding="async" data-speed={l.speed} data-axis={l.axis} />
       ))}
       <h1 className="sr-only">History of San Fernando</h1>
     </section>

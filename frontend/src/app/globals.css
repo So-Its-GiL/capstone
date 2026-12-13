@@ -45,6 +45,7 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 12px);
 }
@@ -169,4 +170,19 @@ h4 {
     opacity: 1;
     transform: none;
   }
+}
+
+/* No blue tap flash on phones; keyboard users still get a visible focus ring */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+a,
+button,
+[role="button"],
+label,
+summary {
+  touch-action: manipulation;
+}
+:focus:not(:focus-visible) {
+  outline: none;
 }
