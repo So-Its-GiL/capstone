@@ -1,0 +1,45 @@
+.hero {
+  position: relative;
+  padding: calc(var(--header-h) + clamp(40px, 6vw, 72px)) 0 clamp(80px, 9vw, 120px);
+  color: #fff;
+  background-color: #081820;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  overflow: hidden;
+}
+.compact {
+  padding-bottom: clamp(64px, 7vw, 96px);
+}
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.title {
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 800;
+}
+.subtitle {
+  max-width: 640px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+}
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(40px, 6vw, 80px);
+  transform: rotate(180deg);
+  fill: #fff;
+}

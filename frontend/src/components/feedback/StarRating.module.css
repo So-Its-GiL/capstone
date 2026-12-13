@@ -1,0 +1,40 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.stars {
+  display: flex;
+  gap: 2px;
+}
+.star {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: #d4d4dc;
+  transition:
+    transform 0.15s,
+    color 0.15s;
+}
+.star:hover {
+  transform: scale(1.15);
+}
+.on {
+  color: #f5b400;
+}
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.readonly {
+  display: inline-flex;
+  gap: 1px;
+  color: #d4d4dc;
+}
+.readonly .on {
+  color: #f5b400;
+}

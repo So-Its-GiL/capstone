@@ -1,0 +1,41 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  height: clamp(420px, 70vh, 680px);
+  overflow: hidden;
+  background: #2a1d18;
+  color: #fff;
+}
+.layer {
+  position: absolute;
+  inset: -4%;
+  will-change: transform;
+}
+.img {
+  object-fit: cover;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.8) 100%);
+}
+.content {
+  position: absolute;
+  inset: auto 0 clamp(28px, 6vw, 56px);
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+}
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+.title {
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+  font-weight: 800;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}

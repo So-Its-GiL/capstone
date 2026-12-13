@@ -1,0 +1,66 @@
+.section {
+  padding: calc(var(--header-h) + clamp(32px, 5vw, 56px)) 0 clamp(32px, 5vw, 56px);
+  color: #fff;
+  background: #050506;
+}
+.head {
+  display: grid;
+  gap: 8px;
+  margin-bottom: clamp(24px, 4vw, 40px);
+  text-align: center;
+}
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.title {
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 800;
+}
+.sub {
+  color: rgba(255, 255, 255, 0.65);
+}
+/* Slanted photo strip (same idea as the original) */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  padding-inline: 4%;
+}
+.panel {
+  position: relative;
+  aspect-ratio: 3 / 5;
+  overflow: hidden;
+  border-radius: 10px;
+  transform: skewX(-8deg);
+  animation: rise 0.9s var(--ease) both;
+  transition:
+    flex 0.4s,
+    transform 0.4s var(--ease);
+}
+.panel:hover {
+  transform: skewX(-8deg) translateY(-8px);
+}
+.img {
+  object-fit: cover;
+  transform: skewX(8deg) scale(1.25);
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.5s;
+}
+.panel:hover .img {
+  filter: none;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: skewX(-8deg) translateY(30px);
+  }
+}
+@media (max-width: 600px) {
+  .strip {
+    gap: 6px;
+  }
+}

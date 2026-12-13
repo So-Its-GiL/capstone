@@ -1,0 +1,71 @@
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(360px, 60vh, 560px);
+  padding: var(--header-h) var(--gutter) 80px;
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.3)),
+    url("/images/quiz-bg.webp") center / cover no-repeat,
+    #1b130c;
+}
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 500;
+  text-align: center;
+}
+.curve {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(48px, 7vw, 110px);
+  fill: #fff;
+}
+.quote {
+  padding-block: clamp(32px, 5vw, 64px) var(--section-y);
+  text-align: center;
+}
+.quote :global(.container) {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+.block {
+  display: grid;
+  gap: 6px;
+}
+.big {
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.small {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+.block cite {
+  color: var(--muted);
+  font-style: normal;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.meta span {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+}
+@media (max-width: 600px) {
+  .quote :global(.container) > a {
+    width: 100%;
+  }
+}

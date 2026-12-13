@@ -1,0 +1,6 @@
+.section {
+  padding-block: 8px var(--section-y);
+}
+.tabs {
+  margin-bottom: 28px;
+}

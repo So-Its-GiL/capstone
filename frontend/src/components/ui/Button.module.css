@@ -1,0 +1,109 @@
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.sm {
+  height: 38px;
+  padding-inline: 16px;
+  font-size: 0.85rem;
+}
+.md {
+  height: 48px;
+  padding-inline: 24px;
+  font-size: 0.95rem;
+}
+.lg {
+  height: 56px;
+  padding-inline: 32px;
+  font-size: 1.05rem;
+}
+
+/* Primary: keeps the original animated gradient + glow from the old site */
+.primary {
+  color: #fff;
+  background: linear-gradient(90deg, var(--accent), #ff4d6d, #ff8a3d, var(--accent));
+  background-size: 300% 100%;
+  box-shadow: 0 10px 28px -10px rgba(249, 0, 77, 0.75);
+}
+.primary::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.primary:hover:not(:disabled) {
+  animation: flow 6s linear infinite;
+  transform: translateY(-2px);
+}
+.primary:hover:not(:disabled)::before {
+  opacity: 0.55;
+}
+@keyframes flow {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+.ghost {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+.dark {
+  color: #fff;
+  background: var(--ink);
+}
+.dark:hover:not(:disabled) {
+  background: #000;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.light {
+  color: var(--ink);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+}
+.light:hover:not(:disabled) {
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Mobile: main buttons go full width (small utility buttons stay compact) */
+@media (max-width: 600px) {
+  .md,
+  .lg {
+    width: 100%;
+  }
+}

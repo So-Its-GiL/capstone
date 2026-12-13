@@ -1,0 +1,125 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: #121212;
+}
+.bg {
+  z-index: -3;
+  object-fit: cover;
+  object-position: 20% center;
+  filter: grayscale(0.25);
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.1) 100%);
+}
+/* The white curve (big ellipse) that holds the phones — same as the old apkbg design */
+.curve {
+  position: absolute;
+  z-index: -1;
+  top: -17.5%;
+  left: 45%;
+  width: 100%;
+  height: 135%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: -30px 0 80px rgba(0, 0, 0, 0.35);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  min-height: clamp(520px, 52vw, 720px);
+  padding-block: clamp(48px, 6vw, 80px);
+}
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  max-width: 460px;
+}
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.title {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-weight: 800;
+}
+.text {
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+}
+.phones {
+  justify-self: end;
+  width: min(100%, 560px);
+}
+.phones img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.25));
+}
+
+/* Tablet / phone: photo on top, the white curve sweeps up from the bottom */
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    min-height: 0;
+    padding-block: 56px 32px;
+    text-align: center;
+  }
+  .copy {
+    justify-items: center;
+    margin-inline: auto;
+  }
+  .phones {
+    justify-self: center;
+    width: min(100%, 440px);
+  }
+  .curve {
+    top: auto;
+    bottom: -45%;
+    left: -40%;
+    width: 180%;
+    height: 85%;
+    box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.35);
+  }
+  .shade {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.35));
+  }
+  .bg {
+    object-position: 25% top;
+  }
+}
+@media (max-width: 480px) {
+  .curve {
+    bottom: -35%;
+    height: 72%;
+  }
+}
+
+/* Tablet landscape/portrait: keep the curve clear of the text */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .curve {
+    left: 52%;
+  }
+  .copy {
+    max-width: 330px;
+  }
+}
+@media (max-width: 600px) {
+  .copy {
+    width: 100%;
+    max-width: none;
+  }
+}

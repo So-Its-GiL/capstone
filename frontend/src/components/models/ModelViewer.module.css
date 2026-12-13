@@ -1,0 +1,59 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  --poster-color: transparent;
+  --progress-bar-height: 0px;
+  background: transparent;
+}
+.arButton {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--accent);
+  box-shadow: 0 10px 24px -8px rgba(249, 0, 77, 0.7);
+  transform: translateX(-50%);
+}
+.progress {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 8px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.08);
+}
+.wrap[data-status="ready"] .progress {
+  display: none;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.2s;
+}
+.error {
+  position: absolute;
+  inset: auto 0 12px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
