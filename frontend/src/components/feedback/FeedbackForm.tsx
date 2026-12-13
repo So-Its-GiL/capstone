@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/Button";
-import { CheckIcon } from "@/components/ui/Icons";
+import { CheckIcon, StarIcon } from "@/components/ui/Icons";
 import { ApiError, feedbackApi, type Comment } from "@/lib/feedbackApi";
 
 import styles from "./FeedbackForm.module.css";
@@ -43,11 +42,15 @@ export function FeedbackForm({ onCreated }: { onCreated: (c: Comment) => void })
 
   return (
     <div className={styles.wrap}>
-      <Image src="/images/guide.webp" alt="" width={700} height={926} className={styles.guide} sizes="160px" aria-hidden />
       <form className={styles.card} onSubmit={submit} noValidate>
         <div className={styles.head}>
-          <h2>Share your thoughts with us</h2>
-          <p>Kumusta ang visit o experience mo? Basahin namin lahat ng feedback.</p>
+          <span className={styles.badge} aria-hidden>
+            <StarIcon width={20} height={20} filled />
+          </span>
+          <div>
+            <h2>Write a review</h2>
+            <p>Kumusta ang visit o experience mo? Basahin namin lahat ng feedback.</p>
+          </div>
         </div>
 
         <label className={styles.field}>
@@ -63,8 +66,10 @@ export function FeedbackForm({ onCreated }: { onCreated: (c: Comment) => void })
         </label>
 
         <div className={styles.field}>
-          <span>Rating</span>
-          <StarRating value={rating} onChange={setRating} />
+          <span>Your rating</span>
+          <div className={styles.ratingBox}>
+            <StarRating value={rating} onChange={setRating} size={30} />
+          </div>
         </div>
 
         <label className={styles.field}>

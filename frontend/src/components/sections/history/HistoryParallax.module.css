@@ -1,41 +1,41 @@
+/* Full-screen layered parallax — the whole artwork is visible, like the original */
 .hero {
   position: relative;
-  isolation: isolate;
-  height: clamp(420px, 70vh, 680px);
+  height: 100svh;
+  min-height: 520px;
   overflow: hidden;
-  background: #2a1d18;
-  color: #fff;
+  background: #8c2f1f;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  /* only a soft top fade so the header text stays readable */
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 22%);
 }
 .layer {
   position: absolute;
-  inset: -4%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   will-change: transform;
 }
-.img {
-  object-fit: cover;
-}
-.shade {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.8) 100%);
-}
-.content {
-  position: absolute;
-  inset: auto 0 clamp(28px, 6vw, 56px);
-  z-index: 2;
-  display: grid;
-  gap: 8px;
-}
-.eyebrow {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.75);
-}
-.title {
-  font-size: clamp(2.2rem, 6vw, 4.4rem);
-  font-weight: 800;
-  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+
+/* Portrait screens (phones/tablets): show the whole artwork below the header */
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    height: calc(var(--header-h) + max(100vw / 2.04, 240px));
+    min-height: 0;
+    background: #0c0c0f;
+  }
+  .layer {
+    top: var(--header-h);
+    height: calc(100% - var(--header-h));
+  }
+  .hero::after {
+    display: none;
+  }
 }

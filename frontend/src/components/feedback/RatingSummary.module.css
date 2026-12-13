@@ -5,8 +5,9 @@
   gap: 24px;
   padding: 20px 24px;
   border-radius: var(--radius-lg);
-  background: var(--bg-soft);
+  background: #fff;
   border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
 }
 .score {
   display: grid;

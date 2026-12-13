@@ -1,18 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 import styles from "./HistoryParallax.module.css";
 
+// Same layers and speeds as the original history.html parallax.
 const LAYERS = [
   { src: "/images/history/smap.webp", speed: -2, axis: "x" },
   { src: "/images/history/right.webp", speed: -1, axis: "x" },
   { src: "/images/history/left.webp", speed: 1, axis: "x" },
-  { src: "/images/history/katipunero.webp", speed: 1.5, axis: "y" },
+  { src: "/images/history/katipunero.webp", speed: 2, axis: "y" },
 ] as const;
 
-/** Layered parallax banner from the original History page. */
 export function HistoryParallax() {
   const root = useRef<HTMLElement>(null);
 
@@ -22,13 +21,13 @@ export function HistoryParallax() {
     const layers = Array.from(el.querySelectorAll<HTMLElement>("[data-speed]"));
     let frame = 0;
     const update = () => {
-      const y = Math.min(window.scrollY, el.offsetHeight);
-      for (const layer of layers) {
-        const speed = Number(layer.dataset.speed) * 0.25;
-        layer.style.transform =
-          layer.dataset.axis === "y" ? `translate3d(0, ${y * speed}px, 0)` : `translate3d(${y * speed}px, 0, 0)`;
-      }
       frame = 0;
+      const y = window.scrollY;
+      if (y > el.offsetHeight * 1.2) return; // off screen, skip work
+      for (const layer of layers) {
+        const d = y * Number(layer.dataset.speed);
+        layer.style.transform = layer.dataset.axis === "y" ? `translate3d(0, ${d}px, 0)` : `translate3d(${d}px, 0, 0)`;
+      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -41,19 +40,12 @@ export function HistoryParallax() {
   }, []);
 
   return (
-    <section ref={root} className={styles.hero} aria-labelledby="history-title">
-      {LAYERS.map((l, i) => (
-        <div key={l.src} className={styles.layer} data-speed={l.speed} data-axis={l.axis}>
-          <Image src={l.src} alt="" fill sizes="100vw" priority={i < 2} className={styles.img} />
-        </div>
+    <section ref={root} className={styles.hero} aria-label="History of San Fernando">
+      {LAYERS.map((l) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={l.src} src={l.src} alt="" className={styles.layer} data-speed={l.speed} data-axis={l.axis} />
       ))}
-      <div className={styles.shade} aria-hidden />
-      <div className={`container ${styles.content}`}>
-        <p className={styles.eyebrow}>Since 1754</p>
-        <h1 id="history-title" className={styles.title}>
-          History of <span className="accent">San Fernando</span>
-        </h1>
-      </div>
+      <h1 className="sr-only">History of San Fernando</h1>
     </section>
   );
 }

@@ -13,7 +13,7 @@ export function SiteFooter() {
         <Link href="/" className={styles.brand}>
           <Image src="/images/logo.webp" alt="" width={34} height={34} />
           <span>
-            <span className="accent">Old Train</span> Museum
+            <span className="accent" style={{ fontWeight: 300 }}>Old Train</span> Museum
           </span>
         </Link>
         <div className={styles.social}>

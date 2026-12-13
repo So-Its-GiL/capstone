@@ -17,7 +17,7 @@ export function useHideOnScroll({ threshold = 8, topOffset = 80 } = {}) {
     const update = () => {
       const y = window.scrollY;
       const delta = y - lastY;
-      setScrolled(y > 10);
+      setScrolled(y > 24);
       if (y < topOffset) setHidden(false);
       else if (Math.abs(delta) > threshold) {
         setHidden(delta > 0);

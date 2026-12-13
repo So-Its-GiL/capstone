@@ -1,5 +1,6 @@
 .section {
   padding-block: clamp(8px, 2vw, 16px) var(--section-y);
+  background: linear-gradient(180deg, #fff 0%, #f6f6f9 100%);
 }
 .grid {
   display: grid;
@@ -10,12 +11,10 @@
 .formCol {
   position: sticky;
   top: calc(var(--header-h) + 24px);
-  padding-top: 96px;
 }
 .listCol {
   display: grid;
-  gap: 8px;
-  padding-top: 24px;
+  gap: 12px;
 }
 .listHead {
   display: flex;
@@ -28,26 +27,50 @@
   font-size: 1.25rem;
   font-weight: 800;
 }
-.sort select {
-  height: 40px;
-  padding: 0 36px 0 14px;
-  border: 1px solid var(--line);
+.sort {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
   border-radius: 999px;
-  background: #fff
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23141418' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
-    no-repeat right 14px center;
-  appearance: none;
-  font-size: 0.85rem;
+  background: #ececf1;
+}
+.sort button {
+  height: 32px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.8rem;
   font-weight: 600;
+  color: var(--muted);
+  transition: background-color 0.2s, color 0.2s;
+}
+.sort button:hover {
+  color: var(--ink);
+}
+.sort .sortActive {
+  color: var(--ink);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
 }
 .list {
+  display: grid;
+  gap: 12px;
   padding: 0;
   list-style: none;
 }
 .empty {
-  padding: 32px 0;
+  display: grid;
+  gap: 4px;
+  padding: 40px 20px;
+  border: 1.5px dashed #d9d9e1;
+  border-radius: var(--radius-lg);
   text-align: center;
   color: var(--muted);
+  background: #fff;
+}
+.empty strong {
+  color: var(--ink);
 }
 .error {
   display: flex;
@@ -88,7 +111,16 @@
   }
   .formCol {
     position: static;
-    padding-top: 100px;
+  }
+  .listHead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .sort {
+    width: 100%;
+  }
+  .sort button {
+    flex: 1;
   }
 }
 

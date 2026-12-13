@@ -68,3 +68,24 @@
   background: var(--accent);
   border-color: var(--accent);
 }
+
+/* Phones: tighter card, label-less icon buttons so nothing crowds the model */
+@media (max-width: 720px) {
+  .body {
+    gap: 8px;
+    padding: 10px;
+  }
+  .name {
+    font-size: 0.85rem;
+  }
+  .btn {
+    height: 34px;
+    font-size: 0.78rem;
+    border-radius: 9px;
+  }
+}
+@media (max-width: 360px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}

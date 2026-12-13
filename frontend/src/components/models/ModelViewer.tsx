@@ -17,6 +17,8 @@ type Props = {
   autoRotate?: boolean;
   cameraControls?: boolean;
   loading?: "lazy" | "eager";
+  /** "pill" = big centred button (modal), "compact" = small corner chip (cards) */
+  arButton?: "pill" | "compact";
   onArSupport?: (supported: boolean) => void;
 };
 
@@ -38,6 +40,7 @@ export function ModelViewer({
   autoRotate = true,
   cameraControls = true,
   loading = "lazy",
+  arButton = "pill",
   onArSupport,
 }: Props) {
   const ref = useRef<ModelViewerElement>(null);
@@ -86,8 +89,14 @@ export function ModelViewer({
         exposure="1.05"
       >
         {ar && (
-          <button slot="ar-button" type="button" className={styles.arButton}>
-            <ArIcon width={18} height={18} /> View in AR
+          <button
+            slot="ar-button"
+            type="button"
+            className={arButton === "pill" ? styles.arButton : styles.arChip}
+            aria-label={`View ${alt} in AR`}
+          >
+            <ArIcon width={arButton === "pill" ? 18 : 15} height={arButton === "pill" ? 18 : 15} />
+            {arButton === "pill" ? "View in AR" : "AR"}
           </button>
         )}
         <div slot="progress-bar" className={styles.progress} aria-hidden>

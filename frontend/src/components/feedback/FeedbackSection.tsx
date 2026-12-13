@@ -11,6 +11,12 @@ import styles from "./FeedbackSection.module.css";
 import { RatingSummary } from "./RatingSummary";
 
 const PAGE_SIZE = 6;
+const SORTS: { value: CommentSort; label: string }[] = [
+  { value: "newest", label: "Newest" },
+  { value: "top", label: "Helpful" },
+  { value: "highest", label: "Highest" },
+  { value: "lowest", label: "Lowest" },
+];
 
 export function FeedbackSection() {
   const [comments, setComments] = useState<Comment[]>([]);
@@ -78,15 +84,20 @@ export function FeedbackSection() {
 
           <div className={styles.listHead}>
             <h2>Visitor comments</h2>
-            <label className={styles.sort}>
-              <span className="sr-only">Sort comments</span>
-              <select value={sort} onChange={(e) => setSort(e.target.value as CommentSort)}>
-                <option value="newest">Newest</option>
-                <option value="top">Most helpful</option>
-                <option value="highest">Highest rating</option>
-                <option value="lowest">Lowest rating</option>
-              </select>
-            </label>
+            <div className={styles.sort} role="tablist" aria-label="Sort comments">
+              {SORTS.map((o) => (
+                <button
+                  key={o.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={sort === o.value}
+                  className={sort === o.value ? styles.sortActive : undefined}
+                  onClick={() => setSort(o.value)}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <p className={styles.note}>
@@ -103,7 +114,10 @@ export function FeedbackSection() {
           )}
 
           {!error && !loading && comments.length === 0 && (
-            <p className={styles.empty}>Wala pang comment. Ikaw na ang mauna! ✍️</p>
+            <div className={styles.empty}>
+              <strong>Wala pang review</strong>
+              <p>Ikaw na ang mauna mag-share ng experience mo.</p>
+            </div>
           )}
 
           <ul className={styles.list}>

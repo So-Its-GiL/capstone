@@ -1,11 +1,11 @@
 .item {
   display: flex;
   gap: 14px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-}
-.item:last-child {
-  border-bottom: 0;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
 }
 .fresh {
   animation: slideIn 0.5s var(--ease);

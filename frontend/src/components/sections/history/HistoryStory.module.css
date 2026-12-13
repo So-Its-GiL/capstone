@@ -1,0 +1,67 @@
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+  color: #fff;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.62)),
+    url("/images/history/snfr.webp") center / cover fixed no-repeat,
+    #111;
+}
+.inner {
+  max-width: 1120px;
+}
+.inner::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.title {
+  margin-bottom: 14px;
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  font-weight: 800;
+  color: var(--accent);
+}
+.inner p {
+  margin-bottom: 22px;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.75;
+  text-align: justify;
+  hyphens: auto;
+  color: rgba(255, 255, 255, 0.9);
+}
+/* White-framed photo floated right, like the original "thumbanail right" */
+.thumb {
+  float: right;
+  width: min(42%, 440px);
+  margin: 8px 0 20px 32px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+.thumb img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  transition: transform 0.5s linear;
+}
+.thumb:hover img {
+  transform: scale(1.1) rotate(-5deg);
+}
+@media (max-width: 760px) {
+  .thumb {
+    float: none;
+    width: 100%;
+    margin: 0 0 24px;
+  }
+  .inner p {
+    text-align: left;
+  }
+}
+/* iOS ignores fixed backgrounds */
+@media (hover: none) {
+  .section {
+    background-attachment: scroll;
+  }
+}

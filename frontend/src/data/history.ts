@@ -1,33 +1,10 @@
+// Original text from the old history.html — hindi binago.
 export const SAN_FERNANDO_SUMMARY =
-  "The town of San Fernando was founded in 1754 from the towns of Bacolor and Mexico. The first church was built in 1755 with wooden walls and nipa roofing. The municipal tribunal was erected later that year in front of the town plaza. Don Vidal de Arrozal served as its first gobernadorcillo. In 1796, Don Angel Pantaleon de Miranda retired to Barrio Saguin, where he started his hacienda in Barrio Culiat — the barrio that became the town of Angeles on December 8, 1829. Real Cédula 745, approving the transfer of the provincial capital of Pampanga from Bacolor to San Fernando, was signed on September 11, 1881.";
+  "The town of San Fernando was founded in 1754 from the towns of Bacolor and Mexico. The first church was built in 1755 with wooden walls and nipa roofing. The municipal tribunal was erected later in the year in front of the town plaza using durable materials and thatched nipa roofing. Don Vidal de Arrozal served as its first gobernadorcillo that year. In 1796, after serving as gobernadorcillo the previous year, Don Angel Pantaleon de Miranda retired to Barrio Saguin, from where he started setting up his hacienda in Barrio Culiat. The barrio was separated from San Fernando on the December 8, 1829 as the new town of Angeles, with the Los Santos Angeles Custodios as titular patrons. An expediente requesting the transfer of the provincial capital of Pampanga to San Fernando was signed on the August 6, 1852. Real Cedula 745, approving the transfer of the provincial capital of Pampanga from Bacolor to San Fernando, was signed on September 11, 1881.";
 
-export const HISTORY_CHAPTERS: { title: string; year: string; body: string; image: string; imageAlt: string }[] = [
-  {
-    title: "The founding of San Fernando",
-    year: "1754",
-    body: "From the settlements of Bacolor and Mexico, San Fernando was established in 1754. Wooden walls and nipa roofing were used for the first church in 1755. Later that year the municipal tribunal was built in front of the town square, and Don Vidal de Arrozal became the first gobernadorcillo. In 1796 Don Angel Pantaleon de Miranda retired to Barrio Saguin and began his hacienda in Barrio Culiat, which on December 8, 1829 became the new town of Angeles.",
-    image: "/images/oldtrain.webp",
-    imageAlt: "The old San Fernando train station building",
-  },
-  {
-    title: "Named after two kings",
-    year: "Two kings",
-    body: "The city was founded by Augustinian missionaries, who named it after two Spanish kings named Fernando: the reigning king Fernando VI, and his predecessor from five centuries earlier, a king later regarded as a Catholic saint. That king-turned-saint was assigned as the city's spiritual protector.",
-    image: "/images/history/excmo.webp",
-    imageAlt: "Historical portrait displayed in the museum",
-  },
-  {
-    title: "Rails, rice and sugar",
-    year: "1892",
-    body: "The land around San Fernando is ideal for rice paddies and sugar cane fields — but that would have meant little without the rail and road network linking San Fernando to Manila. Harvests reached the markets of the capital and beyond, and the profit helped make Pampanga one of the most prosperous provinces in the country, later attracting manufacturing firms and media outlets.",
-    image: "/images/history/snfr.webp",
-    imageAlt: "San Fernando train station today",
-  },
-  {
-    title: "The political heart of Pampanga",
-    year: "1904",
-    body: "Aside from being an economic hub, San Fernando is the political heart of Pampanga. It became the provincial capital in 1904, when the provincial government was transferred here from Bacolor.",
-    image: "/images/history/rizal.webp",
-    imageAlt: "Painting of Jose Rizal displayed in the museum",
-  },
+export const HISTORY_TITLE = "San Fernando";
+
+export const HISTORY_PARAGRAPHS = [
+  "From the settlements of Bacolor and Mexico, San Fernando was established in 1754. Wooden walls and nipa roofing were used in the construction of the first church in 1755. Later that year, utilizing sturdy building supplies and thatched nipa roofing, the municipal tribunal was built in front of the town square. Its first gobernadorcillo that year was Don Vidal de Arrozal. Don Angel Pantaleon de Miranda retired to Barrio Saguin in 1796, having served as gobernadorcillo the year before, and from there he began constructing his hacienda in Barrio Culiat. On December 8, 1829, the neighborhood was cut off from San Fernando and established as the new town of Angeles, with the Los Santos Angeles Custodios serving as its legal proprietors. A request for a transfer of authority.",
+  "This city was founded by Augustinian missionaries in 1754. It was they who decided to name it after two Spanish King named Fernando. The first was the reigning king of Spain at that time, Fernando VI. The other was his predecessor from five hundred years earlier, Fernando IV, who was now regarded as a Catholic saint. It was this former king turned saint who was assigned the role of being the city's spiritual protector. The land around San Fernando is ideal for rice paddies and sugar cane fields. But this would have been of little value had it not been for the rail and road network that were built to connect San Fernando with Manila. This enabled harvests from San Fernando to reach the markets of the country's capital and beyond. Profit from this trade has helped make Pampanga to become one of the most prosperous provinces in the country. This has since helped attract investments from manufacturing firms and media outlets boosting employment in this province. Aside from being an economic hub, San Fernando is also the political heart of Pampanga. It became the provincial capital in 1904, when the provincial government was transferred here from Bacolor.",
 ];

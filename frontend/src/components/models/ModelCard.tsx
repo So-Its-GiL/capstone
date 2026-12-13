@@ -14,7 +14,7 @@ export function ModelCard({ model, onInfo, onQr }: Props) {
   return (
     <article className={styles.card}>
       <div className={styles.stage}>
-        <ModelViewer src={model.src} alt={`${model.name} 3D model`} poster={model.poster} />
+        <ModelViewer src={model.src} alt={`${model.name} 3D model`} poster={model.poster} arButton="compact" />
       </div>
       <div className={styles.body}>
         <h3 className={styles.name}>{model.name}</h3>
