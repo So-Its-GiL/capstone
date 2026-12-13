@@ -72,3 +72,19 @@
   margin-inline: 10px;
   opacity: 0.8;
 }
+
+/* Phones: headings are left-aligned */
+@media (max-width: 600px) {
+  .hero {
+    text-align: left;
+  }
+  .inner {
+    justify-items: start;
+  }
+  .line .eyebrow::before {
+    content: none;
+  }
+  .line .eyebrow::after {
+    content: none;
+  }
+}

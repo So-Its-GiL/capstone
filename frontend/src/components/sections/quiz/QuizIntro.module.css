@@ -135,3 +135,14 @@
     aspect-ratio: 16 / 10;
   }
 }
+
+/* Phones: headings are left-aligned */
+@media (max-width: 600px) {
+  .content {
+    justify-items: start;
+    text-align: left;
+  }
+  .chips {
+    justify-content: flex-start;
+  }
+}

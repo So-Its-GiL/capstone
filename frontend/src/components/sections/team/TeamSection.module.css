@@ -130,3 +130,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Phones: headings are left-aligned */
+@media (max-width: 600px) {
+  .hero {
+    text-align: left;
+  }
+  .profile,
+  .profile[data-flip="true"] {
+    text-align: left;
+  }
+  .role {
+    justify-self: start;
+  }
+}

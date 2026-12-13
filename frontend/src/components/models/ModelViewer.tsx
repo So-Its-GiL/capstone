@@ -32,7 +32,11 @@ export type ModelViewerElement = HTMLElement & {
 let modelViewerImport: Promise<unknown> | null = null;
 function loadModelViewer() {
   // Loaded once, only in the browser (it is a Web Component).
-  modelViewerImport ??= import("@google/model-viewer");
+  if (!modelViewerImport) {
+    // Models are Draco-compressed; serve the decoder from this site instead of Google's CDN.
+    (window as unknown as { ModelViewerElement?: object }).ModelViewerElement = { dracoDecoderLocation: "/draco/" };
+    modelViewerImport = import("@google/model-viewer");
+  }
   return modelViewerImport;
 }
 

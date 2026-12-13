@@ -72,6 +72,11 @@
   display: grid;
   justify-items: start;
   gap: 18px;
+  max-width: 780px;
+}
+/* "Fernando" and the other highlighted words: antique brass */
+.title :global(.accent) {
+  color: #d4a359;
 }
 .introText > * {
   opacity: 0;
@@ -346,5 +351,18 @@
   .slide > * {
     filter: none;
     transform: none;
+  }
+}
+
+/* Phones: headings are left-aligned */
+@media (max-width: 600px) {
+  .slide {
+    justify-self: stretch;
+    justify-items: start;
+    text-align: left;
+  }
+  .slide .actions,
+  .slide .facts {
+    justify-content: flex-start;
   }
 }

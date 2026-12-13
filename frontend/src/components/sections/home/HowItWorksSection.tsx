@@ -1,5 +1,8 @@
+import { CountUp } from "@/components/ui/CountUp";
 import { ArIcon, DownloadIcon, QrIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
+
+import { CATEGORIES, MODELS } from "@/data/models";
 
 import { BlueprintLoco } from "./ExploreIllustrations";
 import styles from "./HowItWorksSection.module.css";
@@ -23,9 +26,9 @@ const STEPS = [
 ] as const;
 
 const STATS = [
-  { value: "50+", label: "3D models" },
-  { value: "5", label: "Categories" },
-  { value: "100%", label: "Free to use" },
+  { value: MODELS.length, suffix: "+", label: "3D models" },
+  { value: CATEGORIES.length, suffix: "", label: "Categories" },
+  { value: 100, suffix: "%", label: "Free to use" },
 ] as const;
 
 export function HowItWorksSection() {
@@ -58,7 +61,9 @@ export function HowItWorksSection() {
         <Reveal className={styles.stats} delay={200}>
           {STATS.map((s) => (
             <div key={s.label} className={styles.stat}>
-              <strong>{s.value}</strong>
+              <strong>
+                <CountUp to={s.value} suffix={s.suffix} />
+              </strong>
               <span>{s.label}</span>
             </div>
           ))}

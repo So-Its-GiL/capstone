@@ -19,7 +19,13 @@ export function StarRating({ value, onChange, size = 28, readOnly }: Props) {
     return (
       <span className={styles.readonly} aria-label={`${value} out of 5 stars`}>
         {[1, 2, 3, 4, 5].map((n) => (
-          <StarIcon key={n} width={size} height={size} filled={n <= Math.round(value)} className={cn(n <= Math.round(value) && styles.on)} />
+          <StarIcon
+            key={n}
+            width={size}
+            height={size}
+            filled={n <= Math.round(value)}
+            className={cn(n <= Math.round(value) && styles.on)}
+          />
         ))}
       </span>
     );

@@ -1,13 +1,13 @@
 "use client";
 
-import { HeartIcon } from "@/components/ui/Icons";
+import { ReplyIcon, ThumbUpIcon } from "@/components/ui/Icons";
 import type { Comment } from "@/lib/feedbackApi";
 import { cn } from "@/lib/cn";
 
 import styles from "./CommentItem.module.css";
 import { StarRating } from "./StarRating";
 
-const COLORS = ["#9b1627", "#242220", "#8a6a3a", "#5c3b2e", "#b0812f", "#6e0f1c", "#3b3833"];
+const COLORS = ["#9b1627", "#8a5a2b", "#a77a3a", "#5c3b2e", "#7d1120", "#3b3833"];
 
 function timeAgo(iso: string) {
   const diff = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -30,9 +30,9 @@ function timeAgo(iso: string) {
   return "";
 }
 
-type Props = { comment: Comment; onLike: (id: number) => void; fresh?: boolean };
+type Props = { comment: Comment; onLike: (id: number) => void; onReply: (name: string) => void; fresh?: boolean };
 
-export function CommentItem({ comment, onLike, fresh }: Props) {
+export function CommentItem({ comment, onLike, onReply, fresh }: Props) {
   const color = COLORS[comment.name.length % COLORS.length];
   const initials = comment.name
     .split(/\s+/)
@@ -42,26 +42,43 @@ export function CommentItem({ comment, onLike, fresh }: Props) {
 
   return (
     <li className={cn(styles.item, fresh && styles.fresh)}>
-      <span className={styles.avatar} style={{ background: color }} aria-hidden>
-        {initials}
-      </span>
-      <div className={styles.body}>
+      <div className={styles.top}>
+        <span className={styles.avatar} style={{ color, borderColor: `${color}33` }} aria-hidden>
+          {initials}
+        </span>
         <div className={styles.meta}>
           <strong>{comment.name}</strong>
-          <time dateTime={comment.created_at} title={new Date(comment.created_at).toLocaleString()}>
-            {timeAgo(comment.created_at)}
-          </time>
+          <span>
+            Verified visitor ·{" "}
+            <time dateTime={comment.created_at} title={new Date(comment.created_at).toLocaleString()}>
+              {timeAgo(comment.created_at)}
+            </time>
+          </span>
         </div>
-        <StarRating value={comment.rating} readOnly size={15} />
-        <p className={styles.message}>{comment.message}</p>
+        <span className={styles.stars}>
+          <StarRating value={comment.rating} readOnly size={15} />
+        </span>
+      </div>
+      <p className={styles.message}>{comment.message}</p>
+      {!!comment.tags?.length && (
+        <ul className={styles.tags}>
+          {comment.tags.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      )}
+      <div className={styles.actions}>
         <button
           type="button"
-          className={cn(styles.like, comment.liked_by_me && styles.liked)}
+          className={cn(styles.action, comment.liked_by_me && styles.liked)}
           onClick={() => onLike(comment.id)}
           aria-pressed={comment.liked_by_me}
         >
-          <HeartIcon width={16} height={16} filled={comment.liked_by_me} />
-          {comment.likes > 0 ? comment.likes : ""} Helpful
+          <ThumbUpIcon width={14} height={14} filled={comment.liked_by_me} />
+          Helpful ({comment.likes})
+        </button>
+        <button type="button" className={styles.action} onClick={() => onReply(comment.name)}>
+          <ReplyIcon width={14} height={14} /> Reply
         </button>
       </div>
     </li>

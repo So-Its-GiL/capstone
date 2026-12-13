@@ -42,5 +42,13 @@
   .hero {
     background-position: center var(--header-h);
     background-size: 100% calc(100% - var(--header-h));
+    margin-bottom: -1px;
+  }
+  /* fade the artwork into the dark story section so no edge/seam shows */
+  .hero::after {
+    background:
+      linear-gradient(180deg, rgba(17, 16, 15, 0.55) 0%, rgba(17, 16, 15, 0.15) 35%, rgba(17, 16, 15, 0.5) 72%, #0d0c0b 98%),
+      rgba(17, 16, 15, 0.2);
+    bottom: -2px;
   }
 }

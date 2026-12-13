@@ -1,79 +1,117 @@
 .item {
-  display: flex;
-  gap: 14px;
+  display: grid;
+  gap: 10px;
   padding: 18px 20px;
-  border-radius: var(--radius);
-  background: #fff;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
+  border-radius: 16px;
+  border: 1px solid rgba(212, 163, 89, 0.3);
+  background: linear-gradient(180deg, #fbf6ee, #f3eadc);
+  color: var(--ink);
+  box-shadow: 0 18px 36px -26px rgba(0, 0, 0, 0.9);
 }
 .fresh {
-  animation: slideIn 0.5s var(--ease);
+  animation: pop 0.6s var(--ease);
+  border-color: var(--gold);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 .avatar {
   display: grid;
   place-items: center;
   flex: none;
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  color: #fff;
-  font-size: 0.85rem;
+  border: 1.5px solid;
+  background: #f1dfd0;
+  font-size: 0.82rem;
   font-weight: 700;
 }
-.body {
+.meta {
   display: grid;
-  gap: 4px;
   min-width: 0;
   flex: 1;
 }
-.meta {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 10px;
+.meta strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.meta time {
-  font-size: 0.78rem;
+.meta span {
+  font-size: 0.74rem;
   color: var(--muted);
 }
+.stars {
+  flex: none;
+  align-self: flex-start;
+}
 .message {
-  margin-top: 2px;
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
   color: var(--ink-2);
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
-.like {
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(212, 163, 89, 0.22);
+  color: #7a5520;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+.actions {
+  display: flex;
+  gap: 16px;
+}
+.action {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  width: fit-content;
-  margin-top: 6px;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--muted);
-  transition:
-    color 0.2s,
-    border-color 0.2s,
-    background-color 0.2s;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: color 0.2s;
 }
-.like:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+.action:hover {
+  color: #b5192f;
 }
 .liked {
-  color: var(--accent);
-  border-color: rgba(155, 22, 39, 0.35);
-  background: var(--accent-soft);
+  color: #b5192f;
+  font-weight: 600;
 }
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-    background: var(--accent-soft);
+@media (max-width: 480px) {
+  .item {
+    padding: 16px;
+  }
+  .top {
+    flex-wrap: wrap;
+  }
+  .stars {
+    order: 3;
+    flex-basis: 100%;
+    padding-left: 52px;
   }
 }

@@ -17,9 +17,8 @@ const SLIDES: Slide[] = [
     id: "intro",
     align: "left",
     content: (
-      <div className={styles.intro}>
-        <div className={styles.introText}>
-          <p className={styles.eyebrow}>Old Train Station Museum</p>
+      <div className={styles.introText}>
+        <p className={styles.eyebrow}>Old Train Station Museum</p>
           <h1 className={styles.title}>
             San <span className="accent">Fernando</span>
           </h1>
@@ -28,9 +27,7 @@ const SLIDES: Slide[] = [
             Augmented Reality. Download the VirtuAlare app, scan QR codes to share with your friends, and explore the
             history!
           </p>
-          <HeroActions />
-        </div>
-        <HeroDashboard />
+        <HeroActions />
       </div>
     ),
   },
@@ -54,20 +51,24 @@ const SLIDES: Slide[] = [
   },
   {
     id: "ar",
+    align: "left",
     content: (
-      <>
-        <p className={styles.eyebrow}>3D &amp; Augmented Reality</p>
-        <h2 className={styles.title}>
-          History in <span className="accent">your room</span>
-        </h2>
-        <p className={styles.lead}>
-          Rotate and zoom museum artifacts, dioramas and paintings in 3D — then tap “View in AR” on your phone to place
-          them right in front of you.
-        </p>
-        <Button href="/models/artifacts" size="lg">
-          Explore 3D models <ArrowRightIcon />
-        </Button>
-      </>
+      <div className={styles.intro}>
+        <div className={styles.introText}>
+          <p className={styles.eyebrow}>3D &amp; Augmented Reality</p>
+          <h2 className={styles.title}>
+            History in <span className="accent">your room</span>
+          </h2>
+          <p className={styles.lead}>
+            Rotate and zoom museum artifacts, dioramas and paintings in 3D — then tap “View in AR” on your phone to
+            place them right in front of you.
+          </p>
+          <Button href="/models/artifacts" size="lg">
+            Explore 3D models <ArrowRightIcon />
+          </Button>
+        </div>
+        <HeroDashboard />
+      </div>
     ),
   },
   {

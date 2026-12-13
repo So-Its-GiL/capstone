@@ -65,3 +65,10 @@
     gap: 6px;
   }
 }
+
+/* Phones: headings are left-aligned */
+@media (max-width: 600px) {
+  .head {
+    text-align: left;
+  }
+}
