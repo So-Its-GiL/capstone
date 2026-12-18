@@ -2,7 +2,7 @@
  * 3D model catalog.
  *
  * Para magdagdag ng bagong model:
- *   1. Ilagay ang .glb file sa /public/models/
+ *   1. Ilagay ang .glb file sa /public/models/v2/ (bagong folder para hindi ma-cache ang luma)
  *   2. Magdagdag ng entry sa MODELS sa ibaba (category + src).
  * Ang listahan ay automatic na mahahati per category at per page.
  */
@@ -30,7 +30,7 @@ export const MODELS_PER_PAGE = 10; // 2 rows x 5 columns sa desktop
 
 const JEEPNEY = {
   name: "Jeepney",
-  src: "/models/jeepney.glb",
+  src: "/models/v2/jeepney.glb",
   poster: "/images/jeepney-poster.webp",
   description:
     "Ang jeepney ang pinakakilalang pampublikong sasakyan sa Pilipinas, galing sa mga military jeep na iniwan pagkatapos ng World War II.",
@@ -41,7 +41,7 @@ const scan = (file: string, category: ModelCategory, name: string, description: 
   id: `${category}-${file}`,
   category,
   name,
-  src: `/models/${file}.glb`,
+  src: `/models/v2/${file}.glb`,
   poster: `/images/models/${file}.webp`,
   description,
 });
