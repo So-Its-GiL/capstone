@@ -7,13 +7,14 @@ const SIZES: Record<number, [number, number]> = {
   22: [1400, 1904], 23: [1400, 1339],
 };
 
-export type ExhibitImage = { src: string; alt: string; width: number; height: number };
+export type ExhibitImage = { src: string; thumb: string; alt: string; width: number; height: number };
 
 export const EXHIBIT_IMAGES: ExhibitImage[] = Object.entries(SIZES).map(([n, [width, height]]) => ({
   src: `/exhibit/${n}.webp`,
+  thumb: `/exhibit/thumb/${n}.webp`,
   alt: `Museum exhibit photo ${n}`,
   width,
   height,
 }));
 
-export const EXHIBIT_STRIP = [17, 7, 12, 14, 22].map((n) => `/exhibit/${n}.webp`);
+export const EXHIBIT_STRIP = [17, 7, 12, 14, 22].map((n) => `/exhibit/thumb/${n}.webp`);

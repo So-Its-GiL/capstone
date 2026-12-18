@@ -207,8 +207,9 @@ export function ModelGallery({ models, category, label }: Props) {
                 <ArIcon width={20} height={20} />
                 {arSupported === false ? (
                   <span>
-                    Hindi supported ang AR sa device na ito. I-scan ang QR code gamit ang Android (ARCore) o iPhone para
-                    makita ito sa AR.
+                    {/FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|TikTok/i.test(navigator.userAgent)
+                      ? "Hindi gumagana ang AR sa loob ng Facebook/Messenger browser. I-tap ang ⋮ at piliin ang “Open in Chrome” (o Safari sa iPhone)."
+                      : "Hindi supported ang AR sa browser na ito. Buksan sa Chrome (Android) o Safari (iPhone), o i-scan ang QR code gamit ang ibang phone."}
                   </span>
                 ) : (
                   <span>

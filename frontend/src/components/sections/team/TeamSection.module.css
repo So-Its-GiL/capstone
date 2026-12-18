@@ -66,6 +66,7 @@
   display: grid;
   gap: clamp(40px, 6vw, 64px);
   max-width: 980px;
+  margin-inline: auto;
 }
 .profile {
   display: grid;

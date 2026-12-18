@@ -119,3 +119,15 @@
     max-width: none;
   }
 }
+
+/* Desktop: keep the two columns close and centred */
+@media (min-width: 1025px) {
+  .grid {
+    grid-template-columns: minmax(0, 480px) minmax(0, 560px);
+    justify-content: center;
+    gap: clamp(64px, 9vw, 160px);
+  }
+  .phones {
+    justify-self: center;
+  }
+}

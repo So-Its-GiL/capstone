@@ -24,35 +24,41 @@
 .sub {
   color: rgba(255, 255, 255, 0.65);
 }
-/* Slanted photo strip (same idea as the original) */
+/* Slanted photo strip: the hovered photo widens */
 .strip {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
   gap: 10px;
+  height: clamp(260px, 42vw, 520px);
   padding-inline: 4%;
 }
 .panel {
   position: relative;
-  aspect-ratio: 3 / 5;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
   overflow: hidden;
   border-radius: 10px;
+  cursor: pointer;
   transform: skewX(-8deg);
-  animation: rise 0.9s var(--ease) both;
+  animation: rise 0.9s var(--ease) backwards;
   transition:
-    flex 0.4s,
+    flex 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.4s var(--ease);
 }
 .panel:hover {
-  transform: skewX(-8deg) translateY(-8px);
+  flex-grow: 3.2;
 }
 .img {
   object-fit: cover;
   transform: skewX(8deg) scale(1.25);
   filter: grayscale(1) contrast(1.05);
-  transition: filter 0.5s;
+  transition:
+    filter 0.5s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .panel:hover .img {
   filter: none;
+  transform: skewX(8deg) scale(1.15);
 }
 @keyframes rise {
   from {
@@ -63,6 +69,7 @@
 @media (max-width: 600px) {
   .strip {
     gap: 6px;
+    height: 300px;
   }
 }
 

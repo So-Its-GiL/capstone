@@ -173,3 +173,18 @@
     font-size: 1.1rem;
   }
 }
+
+/* Desktop: bigger card */
+@media (min-width: 961px) {
+  .panel {
+    max-width: 520px;
+    padding: 24px;
+    gap: 18px;
+  }
+  .stat {
+    padding: 16px;
+  }
+  .stat strong {
+    font-size: 1.9rem;
+  }
+}

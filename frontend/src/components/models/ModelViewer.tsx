@@ -94,7 +94,7 @@ export function ModelViewer({
         {...(ar
           ? {
               ar: "",
-              "ar-modes": "webxr scene-viewer quick-look",
+              "ar-modes": "scene-viewer webxr quick-look",
               "ar-scale": "auto",
               "ar-placement": "floor",
             }

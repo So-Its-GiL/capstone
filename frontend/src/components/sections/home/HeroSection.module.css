@@ -27,8 +27,8 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.75) 75%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.25) 40%, rgba(0, 0, 0, 0.85) 100%);
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.6) 80%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 35%, rgba(0, 0, 0, 0.15) 100%);
 }
 
 /* Slides are stacked in the centre of the screen */
@@ -77,6 +77,12 @@
 /* "Fernando" and the other highlighted words: antique brass */
 .title :global(.accent) {
   color: #d4a359;
+}
+/* Home h1 "Fernando": theme red with a thin white outline */
+.title .fernando {
+  color: var(--accent);
+  -webkit-text-stroke: 1.5px #fff;
+  paint-order: stroke fill;
 }
 .introText > * {
   opacity: 0;
@@ -424,5 +430,24 @@
 @media (max-height: 700px) and (max-width: 599px) {
   .intro > aside {
     display: none;
+  }
+}
+
+/* Desktop: text + "Station at a glance" sit close together, centred */
+@media (min-width: 961px) {
+  .intro {
+    grid-template-columns: minmax(0, 640px) minmax(0, 520px);
+    justify-content: center;
+    gap: clamp(40px, 5vw, 88px);
+  }
+  .intro > aside {
+    justify-self: stretch;
+  }
+}
+/* Phones: smaller gap above the hero text */
+@media (max-width: 600px) {
+  .slide {
+    align-self: start;
+    margin-top: 4vh;
   }
 }

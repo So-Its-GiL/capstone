@@ -35,12 +35,13 @@ export function ExhibitGallery() {
         {EXHIBIT_IMAGES.map((img, i) => (
           <button key={img.src} type="button" className={styles.item} onClick={() => setIndex(i)} aria-label={`Open ${img.alt}`}>
             <Image
-              src={img.src}
+              src={img.thumb}
               alt={img.alt}
               width={img.width}
               height={img.height}
               sizes="(max-width: 600px) 50vw, (max-width: 1024px) 33vw, 25vw"
               className={styles.img}
+              loading={i < 6 ? "eager" : "lazy"}
             />
           </button>
         ))}

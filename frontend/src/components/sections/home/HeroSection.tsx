@@ -20,14 +20,13 @@ const SLIDES: Slide[] = [
     content: (
       <div className={styles.introText}>
         <p className={styles.eyebrow}>Old Train Station Museum</p>
-          <h1 className={styles.title}>
-            San <span className="accent">Fernando</span>
-          </h1>
-          <p className={styles.lead}>
-            Find all kinds of 3D models from the old train station of San Fernando, Pampanga — built for 3D and
-            Augmented Reality. Download the VirtuAlare app, scan QR codes to share with your friends, and explore the
-            history!
-          </p>
+        <h1 className={styles.title}>
+          San <span className={cn("accent", styles.fernando)}>Fernando</span>
+        </h1>
+        <p className={styles.lead}>
+          Explore 3D models from the old San Fernando train station, view them in AR with the VirtuAlare app, and share
+          the history with friends.
+        </p>
         <HeroActions />
       </div>
     ),
@@ -163,7 +162,12 @@ export function HeroSection() {
           {SLIDES.map((slide, i) => (
             <div
               key={slide.id}
-              className={cn(styles.slide, slide.align === "left" && styles.left, i === active && styles.current, i < active && styles.past)}
+              className={cn(
+                styles.slide,
+                slide.align === "left" && styles.left,
+                i === active && styles.current,
+                i < active && styles.past,
+              )}
               aria-hidden={i !== active}
               inert={i !== active}
             >
