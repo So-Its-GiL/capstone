@@ -444,10 +444,3 @@
     justify-self: stretch;
   }
 }
-/* Phones: smaller gap above the hero text */
-@media (max-width: 600px) {
-  .slide {
-    align-self: start;
-    margin-top: 4vh;
-  }
-}
