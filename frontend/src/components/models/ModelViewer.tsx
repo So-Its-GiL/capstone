@@ -20,6 +20,8 @@ type Props = {
   /** "pill" = big centred button (modal), "compact" = small corner chip (cards) */
   arButton?: "pill" | "compact" | "none";
   onArSupport?: (supported: boolean) => void;
+  /** Called once the model has loaded. */
+  onReady?: () => void;
   /** Gives the parent access to the element, e.g. to call activateAR() from its own button. */
   viewerRef?: RefObject<ModelViewerElement | null>;
 };
@@ -51,6 +53,7 @@ export function ModelViewer({
   loading = "lazy",
   arButton = "pill",
   onArSupport,
+  onReady,
   viewerRef,
 }: Props) {
   const ownRef = useRef<ModelViewerElement>(null);
@@ -66,9 +69,18 @@ export function ModelViewer({
     const el = ref.current;
     if (!el) return;
     const onProgress = (e: Event) => setProgress((e as CustomEvent<{ totalProgress: number }>).detail.totalProgress);
+    // model-viewer picks its AR mode asynchronously (the WebXR check can finish after "load"),
+    // so check a few times and only report "unsupported" when it is still false at the end.
+    const timers: number[] = [];
+    const reportAr = () => {
+      if (el.canActivateAR) return onArSupport?.(true);
+      timers.push(window.setTimeout(() => el.canActivateAR && onArSupport?.(true), 600));
+      timers.push(window.setTimeout(() => onArSupport?.(Boolean(el.canActivateAR)), 1800));
+    };
     const onLoad = () => {
       setStatus("ready");
-      onArSupport?.(Boolean(el.canActivateAR));
+      onReady?.();
+      reportAr();
     };
     const onError = () => setStatus("error");
     el.addEventListener("progress", onProgress);
@@ -78,8 +90,9 @@ export function ModelViewer({
       el.removeEventListener("progress", onProgress);
       el.removeEventListener("load", onLoad);
       el.removeEventListener("error", onError);
+      timers.forEach(clearTimeout);
     };
-  }, [onArSupport]);
+  }, [onArSupport, onReady]);
 
   return (
     <div className={cn(styles.wrap, className)} data-status={status}>
@@ -93,8 +106,8 @@ export function ModelViewer({
         reveal="auto"
         {...(ar
           ? {
-              ar: "",
-              "ar-modes": "scene-viewer webxr quick-look",
+              ar: true,
+              "ar-modes": "webxr scene-viewer quick-look",
               "ar-scale": "auto",
               "ar-placement": "floor",
             }

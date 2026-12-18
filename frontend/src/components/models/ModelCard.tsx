@@ -111,7 +111,7 @@ export function ModelCard({ model, onInfo, onQr }: Props) {
             arButton="none"
             viewerRef={viewer}
             className={styles.viewer}
-            onArSupport={onLoaded}
+            onReady={onLoaded}
           />
         )}
       </div>
